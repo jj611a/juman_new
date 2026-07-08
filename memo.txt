@@ -1,0 +1,33 @@
+Juman Store Project Memo & Operational Constraints
+
+1. Currency Rules:
+   - Primary currency is Iraqi Dinar (IQD / د.ع).
+   - USD pricing is optional and supported via a header toggler.
+   - Fixed conversion exchange rate: 1 USD = 1500 IQD.
+
+2. Tax Constraints:
+   - No Sales Tax. Tax rows, fields, accounts, and metrics have been completely removed from POS terminal layouts, invoices, and accounting systems.
+
+3. Payment Systems:
+   - Strictly cash payment supported for now.
+   - All card/clearing selections, ZainCash, and other gateways have been removed.
+
+4. Design & Aesthetics:
+   - Theme style: Black & Gold Lux boutique colors.
+   - Logo Gold script (/logo-gold.png) is used in all dashboard headers.
+   - Receipt Logo (/logo-receipt.png) in black and white style is centered on thermal printer receipts.
+   - Base typography is mapped to Cairo Arabic Google font (via globals.css and layout.tsx).
+
+5. Barcode Scanner Specs:
+   - Keydown listener delta threshold: <35ms for emulated scan streams.
+   - Scanner enter trigger handles inventory lookups.
+   - Sound beep plays on successful scan.
+
+6. Financial Tracking Ledger:
+   - Double-entry bookkeeping: all actions record matching zero-sum debits and credits splits.
+   - Primary Asset account: الصندوق (النقدية) (Cash Drawer).
+   - trial balance and general ledger details are located on the /admin/finance portal.
+
+7. POS Dual-Interface:
+   - Keyboard & Barcode Mode: optimized for high-speed scanners, manual barcode inputs, and keyboard navigation.
+   - Touch Screen Mode: accessible via top header toggle. Renders a Quick-Tap grid of products, larger target controls for item quantity/rental duration, and size/color selection menus.
