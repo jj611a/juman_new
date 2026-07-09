@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# جُمان - نظام إدارة البيع والتأجير والحسابات الفنية (Juman POS & ERP System)
 
-## Getting Started
+جُمان هو نظام متكامل ومخصص لإدارة عمليات محلات بيع وتأجير الملابس والفساتين الراقية (Boutique & Rental Store)، مصمم بهوية فاخرة باللونين الأسود والذهبي، ومزود بواجهة مستخدم عربية بالكامل تلائم متطلبات السوق العراقي.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🏛️ الهيكل المعماري والتقني (System Architecture)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+تم بناء النظام باستخدام أحدث التقنيات لضمان الفعالية التامة والأمان المالي:
+*   **الإطار البرمجي**: Next.js 16 (Turbopack App Router).
+*   **التنسيق والتصميم**: Tailwind CSS 4 مع رموز الخطوط المتناسقة لعائلة الخطوط العربية (Cairo Google Font).
+*   **نظام قواعد البيانات**: PostgreSQL المدار عبر Drizzle ORM (سكيما متكاملة للمنتجات، القطع الفريدة، الحجوزات، والعملاء).
+*   **نظام الحسابات**: قيد محاسبي مزدوج (Double-Entry Bookkeeping) غير قابل للتلاعب لضمان الموازنة الصفرية للمحاسبة.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ✨ قائمة الميزات الحالية (Core Features)
 
-## Learn More
+### 1. شاشة نقاط البيع الثنائية (POS Terminal)
+تدعم واجهة البيع وضعين للتشغيل يتم التبديل بينهما بنقرة واحدة من الترويسة العلوية:
+*   **وضع قارئ الباركود (Barcode Gun & Keyboard)**: مخصص للمحاسب الكاشير السريع. يحتوي على مستمع تلقائي سريع الاستجابة لمدخلات مسدس الباركود (delta threshold <35ms) لضمان عدم الخلط بين المسح والكتابة اليدوية.
+*   **وضع اللمس (Touch Screen Mode)**: مخصص للشاشات التي تعمل باللمس أو الأجهزة اللوحية (Tablets). يعرض شبكة صور ملونة من المنتجات مع إمكانية تحديد المقاسات والألوان المتاحة في المخزن مباشرة وإضافتها للسلة بنقرة واحدة مع أزرار زيادة ونقصان مريحة لليد (أهداف لمس >= 44 بكسل).
 
-To learn more about Next.js, take a look at the following resources:
+### 2. الفواتير والطباعة الحرارية (Thermal Receipt System)
+*   توليد فوري لوثائق الفواتير بصيغة طباعة حرارية (Thermal Slip) تتوافق مع مقاسات **80mm** و **58mm**.
+*   تتميز الفاتورة بوجود شعار مسطح مخصص للطباعة الحرارية باللون الأبيض والأسود (`logo-receipt.png`) لضمان الوضوح.
+*   تدعم عرض تفاصيل البيع، عقود الإيجار، وتواريخ الإرجاع وقيمة مبالغ الأمانات المستردة (Security Deposits).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 3. تدقيق الحسابات ودفتر الأستاذ المالي (ERP & General Ledger)
+*   **نظام القيد المزدوج**: كل حركة POS أو تسوية نقدية تسجل في شكل طرفين متساويين: مدين (Debit) ودائن (Credit).
+*   **ميزان المراجعة الحسابي (Trial Balance)**: تدقيق فوري ومؤتمت للأرصدة يوضح حالة الحسابات (متزنة بصفر فارق تسوية) لمنع أي اختلالات محاسبية.
+*   **قائمة الأرباح والخسائر (Profit & Loss)**: تتبع فوري لصافي الدخل من الإيجارات والمبيعات مطروحاً منها مصاريف الغسيل والصيانة.
+*   **سند القيد التفاعلي (Interactive Voucher)**: دفتر اليومية تفاعلي بالكامل، حيث يمكن الضغط على أي كرت حركة مالي لفتح نافذة منبثقة (Popup Modal) تعرض الفاتورة الحرارية الخاصة بها أو تعرض سند قيد تسوية حسابي رسمي مع خطوط التواقيع القانونية وإمكانية طباعته منفرداً.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 4. إدارة المخزون والتسجيل (Physical Stock Registry)
+*   صفحة تسجيل مخزون فيزيائي ذكي للملابس والفساتين تدعم مصفوفة السعة اللونية والمقاسات.
+*   إمكانية توليد أوراق الباركود التعريفية وطباعتها لإلصاقها بالفساتين.
+*   فلترة متقدمة للقطع حسب حالتها التشغيلية (متاح، مؤجر، قيد التنظيف، صيانة).
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🇮🇶 معايير السوق العراقي المحلية (Localizations)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+*   **العملة الثنائية**: العملة الأساسية للنظام هي الدينار العراقي (IQD - د.ع)، مع إمكانية التبديل الفوري لعرض الأسعار بالدولار الأمريكي (USD - $) بسعر صرف ثابت معتمد في المحل (1 USD = 1500 IQD).
+*   **الإعفاء الضريبي**: النظام مصمم بالكامل بنسبة ضريبة مبيعات تبلغ 0% ليتوافق مع اللوائح الجمركية والضريبية المحلية في العراق.
+*   **الواجهة العربية**: واجهة مستخدم ناطقة بالكامل باللغة العربية مع مراعاة اتجاه الكتابة من اليمين إلى اليسار (RTL).
+
+---
+
+## 🚀 خطة التطوير والميزات المستقبلية (Future Roadmap)
+
+لتوسيع قدرات نظام جُمان، نقترح إضافة الميزات التالية مستقبلاً:
+
+1.  **دعم السحاب والمزامنة عند انقطاع الإنترنت (Offline-First Sync)**:
+    *   بناء نظام مزامنة محلي مخزن في متصفح العميل (IndexedDB) يتيح مواصلة البيع وإصدار الفواتير النقدية في حال انقطاع التيار الكهربائي أو الإنترنت، والمزامنة التلقائية مع الخادم السحابي بمجرد عودة الاتصال.
+2.  **نظام الإشعارات المباشرة وتذكير العملاء (SMS & WhatsApp Reminders)**:
+    *   إرسال تلقائي للفواتير الحرارية للعملاء عبر تطبيق واتساب (WhatsApp Cloud API) بدلاً من الفواتير الورقية لتقليل التكاليف.
+    *   تنبيهات مؤتمتة للزبائن قبل موعد تسليم الفستان المؤجر بـ 24 ساعة للحد من تأخر المرتجعات.
+3.  **تتبع الغسيل الجاف والمغاسل الخارجية (Vendor & Dry Cleaning Portal)**:
+    *   نظام تتبع ذكي يربط القطع المرسلة للمغاسل الخارجية وتوليد كشوفات الحساب الشهرية لكل مزود خدمة تنظيف وصيانة ملابس خارجي.
+4.  **نظام جرد الباركود المتنقل عبر الهاتف (Mobile Barcode Inventory)**:
+    *   تطبيق مصاحب خفيف يعمل على الهاتف المحمول بكاميرا لقراءة الباركود، مما يتيح إجراء جرد سريع للمخزن بالهاتف دون الحاجة لنقل الملابس إلى كاونتر المحاسب.
+5.  **سجل التأجير للقطع الفردية (Garment Lifecycle Analytics)**:
+    *   تتبع تاريخ كل فستان فخم: كم مرة تم تأجيره، كم حقق من أرباح، وتاريخ صيانته لمعرفة متى يجب إخراجه من الخدمة وتصنيفه كـ "متقاعد".
